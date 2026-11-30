@@ -1,6 +1,6 @@
 
 /* ============================================================
-   Tony Takes a Trip to the Triangle
+   Take A Trip To The Triangle
    Theme: Cartoon travel adventure
    ============================================================ */
 
@@ -90,12 +90,12 @@ h1 {
     color: var(--durham-blue);
 }
 
-#energy-value {
-    min-width: 2.5ch;
+.progress-value {
+    min-width: 3ch;
     text-align: right;
 }
 
-#energy-bar {
+.progress-bar {
     display: inline-block;
     width: 100px;
     height: 13px;
@@ -105,20 +105,12 @@ h1 {
     border-radius: 20px;
 }
 
-#energy-fill {
+.progress-fill {
     display: block;
-    width: 100%;
+    width: 0%;
     height: 100%;
     background: var(--green);
     transition: width 0.4s ease, background-color 0.4s ease;
-}
-
-#timer {
-    color: var(--danger);
-}
-
-#status-bar > #timer:empty {
-    display: none;
 }
 
 /* Main content */
@@ -133,6 +125,47 @@ main {
     border: 4px solid var(--ink);
     border-radius: var(--radius);
     box-shadow: 0 7px 0 rgba(59, 42, 26, 0.2);
+}
+
+/* Name screen */
+#name-screen {
+    padding: 1.25rem;
+    background: var(--paper-light);
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+}
+
+#name-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+#name-form label {
+    width: 100%;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+#player-name {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.65rem 0.85rem;
+    font-family: "Fredoka", sans-serif;
+    font-size: 1rem;
+    border: 3px solid var(--ink);
+    border-radius: 10px;
+}
+
+#name-error {
+    margin: 0.75rem 0 0;
+    font-weight: 600;
+    color: var(--danger);
+}
+
+#name-error:empty {
+    display: none;
 }
 
 /* Story image */
@@ -192,22 +225,45 @@ main {
     display: none;
 }
 
+/* Delayed museum paragraphs fade in (added by JavaScript) */
+.fade-in {
+    animation: fade-in 0.6s ease-in;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
 /* Navigation buttons */
 #nav-buttons {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     gap: 0.85rem;
     margin-top: 1.25rem;
 }
 
-#choice-buttons {
-    display: grid;
+#choice-area {
+    display: flex;
     flex: 1;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+#choice-buttons,
+#travel-buttons {
+    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 0.85rem;
 }
 
-#choice-buttons button {
+#choice-buttons:empty,
+#travel-buttons:empty {
+    display: none;
+}
+
+#choice-buttons button,
+#travel-buttons button {
     width: 100%;
 }
 
@@ -259,6 +315,118 @@ button:disabled {
     background: var(--raleigh-red);
 }
 
+#stamp-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+#stamp-area[hidden] {
+    display: none;
+}
+
+#tour-timer {
+    font-weight: 600;
+    color: var(--danger);
+}
+
+#getStampButton {
+    flex-shrink: 0;
+    background: var(--green);
+    color: #fff;
+}
+
+/* Stamp pad */
+#stamp-pad {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: var(--paper-light);
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 0 7px 0 rgba(59, 42, 26, 0.2);
+}
+
+#stamp-pad h2 {
+    margin: 0 0 0.25rem;
+    font-family: "Luckiest Guy", "Fredoka", sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--raleigh-red);
+}
+
+#stamp-hint {
+    margin: 0 0 1rem;
+    font-weight: 500;
+}
+
+#stamp-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stamp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    background: #fff;
+    border: 3px dashed #b9ab80;
+    border-radius: 12px;
+    color: #9a8d66;
+}
+
+.stamp-mark {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    border: 3px dashed #b9ab80;
+    border-radius: 50%;
+}
+
+.stamp-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.stamp-city {
+    font-size: 0.8rem;
+}
+
+.stamp.stamped {
+    color: var(--ink);
+    border: 3px solid var(--ink);
+}
+
+.stamp.stamped .stamp-mark {
+    border: 3px solid var(--raleigh-red);
+    background: #fde3df;
+}
+
+/* Save / Load */
+#save-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 1.5rem 0 2rem;
+}
+
+#save-message {
+    font-weight: 600;
+}
+
 /* Utility class used by JavaScript */
 .hidden {
     display: none !important;
@@ -289,14 +457,24 @@ button:disabled {
 
     #nav-buttons {
         flex-direction: column;
+        align-items: stretch;
     }
 
-    #choice-buttons {
+    #choice-area {
         width: 100%;
+    }
+
+    #choice-buttons,
+    #travel-buttons {
         grid-template-columns: 1fr;
     }
 
     #nav-buttons button {
         width: 100%;
+    }
+
+    #stamp-area {
+        align-items: stretch;
+        text-align: center;
     }
 }

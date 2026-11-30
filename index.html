@@ -3,29 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tony Takes a Trip to the Triangle</title>
+    <title>Take A Trip To The Triangle</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <!-- REQUIRED: h1 with the story title -->
-        <h1>Tony Takes a Trip to the Triangle</h1>
+        <h1>Take A Trip To The Triangle</h1>
 
-        <!-- Status bar: location, energy (O), museum countdown (T) -->
+        <!-- Status bar: location and progress bars (O) -->
         <div id="status-bar">
             <span>📍 <span id="location">RDU Airport</span></span>
-            <span class="energy">
-                Energy: <span id="energy-value">100</span>
-                <span id="energy-bar"><span id="energy-fill"></span></span>
+            <span>
+                Cities: <span id="cities-value" class="progress-value">0/3</span>
+                <span class="progress-bar"><span id="cities-fill" class="progress-fill"></span></span>
             </span>
-            <span id="timer"></span>
+            <span>
+                Museums: <span id="museums-value" class="progress-value">0/6</span>
+                <span class="progress-bar"><span id="museums-fill" class="progress-fill"></span></span>
+            </span>
         </div>
     </header>
     <main>
-        <section id="story">
+        <!-- Name entry (X, Y): shown first, hidden once a valid name is entered -->
+        <section id="name-screen">
+            <form id="name-form" novalidate>
+                <label for="player-name">Please enter your name for the trip.</label>
+                <input type="text" id="player-name" maxlength="40" autocomplete="off">
+                <button type="submit" id="startButton">Start the Trip</button>
+            </form>
+            <p id="name-error" role="alert"></p>
+        </section>
+
+        <section id="story" hidden>
             <!-- REQUIRED: image that changes. Tooltip appears on hover (V). -->
             <div id="image-container">
-                <img id="story-image" src="triangle-map.png" alt="Map of the Triangle">
+                <img id="story-image" src="assets/image.png" alt="Map of the Triangle">
                 <div id="tooltip"></div>
             </div>
 
@@ -39,9 +52,31 @@
             <!-- REQUIRED: buttons with ids -->
             <div id="nav-buttons">
                 <button id="backButton">◀ Back</button>
-                <div id="choice-buttons"></div>
+                <div id="choice-area">
+                    <div id="choice-buttons"></div>
+                    <div id="travel-buttons"></div>
+                </div>
+                <!-- Museum tour countdown (T) above the Get Stamp button -->
+                <div id="stamp-area">
+                    <span id="tour-timer"></span>
+                    <button id="getStampButton">🔖 Get Stamp</button>
+                </div>
                 <button id="endDayButton">🌙 End the Day</button>
             </div>
+        </section>
+
+        <!-- Stamp pad (N): one slot per museum, filled with appendChild -->
+        <section id="stamp-pad" hidden>
+            <h2 id="stamp-pad-title">Stamp Pad</h2>
+            <p id="stamp-hint">Collect a stamp from at least one museum in each city to end the day.</p>
+            <ul id="stamp-list"></ul>
+        </section>
+
+        <!-- Save / Load (F + H): game state saved to a cookie as JSON -->
+        <section id="save-controls">
+            <button id="saveButton">💾 Save Game</button>
+            <button id="loadButton">📂 Load Game</button>
+            <span id="save-message" role="status"></span>
         </section>
     </main>
     <script src="script.js" defer></script>

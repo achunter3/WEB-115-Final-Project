@@ -10,7 +10,7 @@
 
 | Name                    | GitHub Username | Responsibilities        | Git Branch     |
 |-------------------------|-----------------|-------------------------|----------------|
-| Aaron Hunter            | @achunter3      | Story writing, README, Feature deveopment   | development-AH |
+| Aaron Hunter            | @achunter3      | Story writing, README, Feature development   | development-AH |
 | Asante Malik Boler      | @taedadev       | Styling, Imagery, Story  | development-AB  |
 | Taylor James Remington  | @tremington1k   | HTML, Base JS Functionality | development-TR  |
 
@@ -22,7 +22,7 @@
 
 ## 2. Genre Blend
 
-- **Genre chosen by [Aaron & Asante]:** [Informational + Adventure]
+- **Genre chosen by Aaron & Asante:** Informational + Adventure
 
 ---
 
@@ -97,3 +97,31 @@ flowchart TD
 | E3 | Chapel Hill Ending | Chapel Hill | | Night Skyline of Chapel Hill | | |
 
 ---
+JS Requirement Tracker:
+| Req | Requirement | Status | Where / How |
+|-----|-------------|--------|-------------|
+| A | Element references | ✅ Done | `elements` object, using `getElementById` / `querySelector` |
+| B | Functions | ✅ Done | `renderScene()`, `setImage(filename, altText)`, `setParagraph()`, `moveToScene()`, and more |
+| C | Conditional logic & loops | ✅ Done | `for` loops in `renderStampPad()`, `citiesStamped()`, `getCookie()`; `if` checks throughout |
+| D | DOM element creation | ✅ Done | `createChoiceButtons()` and `renderStampPad()` use `createElement` / `appendChild` |
+| E | 3+ classes | 🟡 In progress | `StampPad` (1 of 3) |
+| F | JSON game state | ✅ Done | `saveGame()` / `loadGame()` use `JSON.stringify` / `JSON.parse` |
+| G | Error handling (try/catch) | 🟡 In progress | Only in `saveGame()` / `loadGame()`; needs a use outside saving |
+| H | Cookies | ✅ Done | Saved game stored in a cookie; `getCookie()` reads it |
+| I | Event listeners (buttons + document) | 🟡 In progress | Buttons, image and name form have listeners; none on `document` yet |
+| J | Update paragraph text | ✅ Done | `setParagraph()` |
+| K | Change image src | ✅ Done | `setImage()` |
+| L | Modify an element's style | ✅ Done | `updateBannerColor()`: banner changes between Wolfpack Red / Duke Blue / Carolina Blue by city |
+| M | Branch on a variable | ✅ Done | End the Day unlocks only when `stampPad.hasAllCities()` |
+| N | Inventory with appendChild | ✅ Done | Stamp pad; Get Stamp adds the museum's stamp |
+| O | Track a value in a span / progress bar | ✅ Done | `updateProgress()`: Cities (0/3) and Museums visited (0/6) bars |
+| P | Journal / log of new `<p>` elements | Not started | |
+| Q | Sound effect with `new Audio()` | Not started | No sound files yet |
+| R | keydown event | Not started | |
+| S | Delay a story beat with setTimeout | ✅ Done | Museum paragraphs 2 and 3 appear 1 second after the first |
+| T | Countdown with setInterval + consequence | ✅ Done | 5-minute "Time left on tour"; time out without a stamp sends you back to the city |
+| U | State flags | ✅ Done | `currentSceneId`, `sceneHistory`, `stampPad`, `visitedMuseums`, `playerName` |
+| V | Image hover tooltip | 🟡 In progress | `mouseover` / `mouseout` on the story image (Still needs text!) |
+| W | Keyboard input with `event.key` | Not started | Can share the same listener as R |
+| X | User text input | ✅ Done | Name screen; the name replaces `{name}` in the story |
+| Y | Input validation with regex | ✅ Done | `NAME_PATTERN = /^[A-Za-z ]{1,40}$/` in `validateName()` |
