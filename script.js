@@ -4,9 +4,9 @@ const scenes = {
   airport: {
     title: "RDU Airport",
     paragraphs: [
-      "{name} has arrived in the Triangle and is ready to explore.",
-      "Choose a city to begin your adventure.",
-      "",
+      "{name} has arrived at RDU Airport and is ready to explore the Research Triangle.",
+      "Select a city below to learn more about it and see the museums available to visit. Each museum will provide information about its exhibits and present a riddle or puzzle to solve.",
+      "Collect stamps from at least one museum in each city to unlock the End the Day option and complete your tour.",
     ],
     image: "assets/image.png",
     imageAlt: "Map of the Triangle",
@@ -21,8 +21,8 @@ const scenes = {
     title: "Raleigh",
     paragraphs: [
       "{name} is exploring Raleigh.",
-      "Choose a museum. Use Back to return to the airport.",
-      "",
+      "Raleigh was established in 1792 as North Carolina's permanent capital and designed around five public squares, with the statehouse placed at the center of the original plan. Named for Sir Walter Raleigh, the city has grown into a center of state government, higher education, museums, and historic sites.",
+      "Choose a museum to visit or travel to another city.",
     ],
     image: "assets/raleigh.png",
     imageAlt: "Map of the Triangle",
@@ -39,8 +39,8 @@ const scenes = {
     title: "Durham",
     paragraphs: [
       "{name} is exploring Durham.",
-      "Choose a museum. Use Back to return to the airport.",
-      "",
+      "Durham developed around a railroad station in the mid-1800s and later became a major center of tobacco and textile manufacturing, earning the nickname 'Bull City.' Its history also includes the Hayti community and the prosperous African American business district known as Black Wall Street.",
+      "Duke University, North Carolina Central University, and Research Triangle Park helped transform Durham into a center for education, medicine, technology, and scientific research.",
     ],
     image: "assets/durham.png",
     imageAlt: "Map of the Triangle",
@@ -57,8 +57,8 @@ const scenes = {
     title: "Chapel Hill",
     paragraphs: [
       "{name} is exploring Chapel Hill.",
-      "Choose a museum. Use Back to return to the airport.",
-      "",
+      "Chapel Hill developed alongside the University of North Carolina after the area was selected for the university and an adjoining town in the early 1790s. UNC opened to students in 1795 and has remained central to the town's educational, cultural, medical, and research identity.",
+      "Historic Franklin Street connects campus and community life through its restaurants, shops, music venues, and cultural destinations.",
     ],
     image: "assets/chapel-hill.png",
     imageAlt: "Map of the Triangle",
@@ -76,79 +76,110 @@ const scenes = {
     city: "raleigh",
     paragraphs: [
       "{name} is visiting the NC Museum of Natural Sciences.",
-      "This museum's story goes here.",
-      "This museum's challenge goes here.",
+      "The museum invites visitors to explore the natural world across seven floors in two connected buildings. Its exhibitions combine prehistoric fossils, living animals, hands-on activities, scientific specimens, and working research laboratories.",
+      "Notable attractions include the rare Dueling Dinosaurs fossil, which preserves a tyrannosaur and a Triceratops together, and an 8,000-gallon aquarium representing a tropical Caribbean coastal environment.",
     ],
     image: "assets/natural-science.png",
     imageAlt: "Map of the Triangle",
     choices: [],
+    puzzle: {
+      type: "riddle",
+      question: "I have cities, but no buildings. I have forests, but no trees. I have water, but no fish. What am I?",
+      acceptedAnswers: ["map", "a map", "the map"],
+    },
   },
   raleighArt: {
     title: "NC Museum of Art",
     city: "raleigh",
     paragraphs: [
       "{name} is visiting the NC Museum of Art.",
-      "This museum's story goes here.",
-      "This museum's challenge goes here.",
+      "The museum combines indoor galleries containing more than 5,000 years of art and culture with the expansive Ann and Jim Goodnight Museum Park. The park features 4.7 miles of recreational trails, permanent and temporary art installations, contemporary gardens, and a terraced pond.",
+      "Visitors can walk, run, bike, picnic, observe wildlife, and encounter outdoor works by artists including Auguste Rodin, Yinka Shonibare, Ursula von Rydingsvard, and Henry Moore.",
     ],
     image: "assets/art-museum.png",
     imageAlt: "Map of the Triangle",
     choices: [],
+    puzzle: {
+      type: "numerical",
+      question: "What number comes next? 2, 4, 8, 16, 32, ?",
+      answer: 64,
+    },
   },
   lifeAndScience: {
     title: "Museum of Life and Science",
     city: "durham",
     paragraphs: [
       "{name} is visiting the Museum of Life and Science.",
-      "This museum's story goes here.",
-      "This museum's challenge goes here.",
+      "The museum combines hands-on science exhibits with outdoor exploration, wildlife habitats, and imaginative play areas. Visitors can walk among hundreds of tropical butterflies in the Butterfly House, encounter life-sized Late Cretaceous dinosaurs along the Dinosaur Trail, and explore treehouses in the two-acre Hideaway Woods.",
+      "Its exhibits also include authentic Apollo-era space artifacts and habitats for American black bears, endangered red wolves, ring-tailed lemurs, and radiated tortoises. Visitors can also ride the Ellerbe Creek Railway through the museum grounds.",
     ],
     image: "assets/life-science.png",
     imageAlt: "Map of the Triangle",
     choices: [],
+    puzzle: {
+      type: "riddle",
+      question: "I have keys but no locks. I have space but no room. You can enter, but you cannot go inside. What am I?",
+      acceptedAnswers: ["keyboard", "a keyboard", "computer keyboard", "a computer keyboard"],
+    },
   },
   nasher: {
     title: "Nasher Museum of Art",
     city: "durham",
     paragraphs: [
       "{name} is visiting the Nasher Museum of Art.",
-      "This museum's story goes here.",
-      "This museum's challenge goes here.",
+      "The Nasher Museum of Art at Duke University is a university art museum with a strong emphasis on modern and contemporary art, particularly work by artists of African descent. Its collection strengths include European medieval art, European and American paintings, Outsider art, classical antiquities, African art, and ancient American art.",
+      "Since opening in 2005, the Nasher has developed a collection that places contemporary artistic voices within a much wider history of human creativity while supporting public engagement, university teaching, and scholarly study.",
     ],
     image: "assets/nasher-art.png",
     imageAlt: "Map of the Triangle",
     choices: [],
+    puzzle: {
+      type: "numerical",
+      question: "What number comes next? 2, 5, 9, 14, 20, ?",
+      answer: 27,
+    },
   },
   ackland: {
     title: "Ackland Art Museum",
     city: "chapelHill",
     paragraphs: [
       "{name} is visiting the Ackland Art Museum.",
-      "This museum's story goes here.",
-      "This museum's challenge goes here.",
+      "The Ackland Art Museum is the art museum of the University of North Carolina at Chapel Hill and holds a permanent collection of more than 21,000 works. Its collection represents cultures and artistic traditions from around the world, with departments devoted to African and Oceanic art, American art, ancient Mediterranean and Middle Eastern art, Asian art, European art, Indigenous American art, and modern and contemporary art.",
+      "Its holdings span many forms, including paintings, sculpture, ceramics, textiles, manuscripts, mosaics, photographs, prints, installations, and time-based works. Through changing exhibitions and collection displays, the Ackland serves as both a public museum and a university teaching resource.",
     ],
     image: "assets/ackland-art.png",
     imageAlt: "Map of the Triangle",
     choices: [],
+    puzzle: {
+      type: "numerical",
+      question: "What number comes next? 1, 11, 21, 1211, 111221, ?",
+      answer: 312211,
+      hint: "Each number describes the one before it.",
+    },
   },
   botanicalGarden: {
     title: "NC Botanical Garden",
     city: "chapelHill",
     paragraphs: [
       "{name} is visiting the NC Botanical Garden.",
-      "This museum's story goes here.",
-      "This museum's challenge goes here.",
+      "The North Carolina Botanical Garden is a conservation garden dedicated to native plants, biological diversity, ecological research, education, and a sustainable relationship between people and nature. Its work includes protecting and restoring natural areas, studying the ecology and recovery of rare plants, and maintaining a seed bank that safeguards genetic material for conservation.",
+      "The garden demonstrates sustainable practices such as responsible water use, drought-tolerant planting, integrated pest management, recycling, reuse, and the removal of invasive species. Its research includes collaborations examining how climate change may affect fire-management strategies for Venus flytraps and other rare species.",
     ],
     image: "assets/botanical-garden.png",
     imageAlt: "Map of the Triangle",
     choices: [],
+    puzzle: {
+      type: "riddle",
+      question: "I am always in front of you, but I can never be seen. What am I?",
+      acceptedAnswers: ["future", "the future"],
+    },
   },
   raleighEnding: {
     title: "Raleigh Ending",
     paragraphs: [
       "{name} ends the day in Raleigh.",
       "Add the Raleigh ending story here.",
-      "",
+      null,
     ],
     image: "assets/raleigh-ending.png",
     imageAlt: "Map of the Triangle",
@@ -159,7 +190,7 @@ const scenes = {
     paragraphs: [
       "{name} ends the day in Durham.",
       "Add the Durham ending story here.",
-      "",
+      null,
     ],
     image: "assets/durham-ending.png",
     imageAlt: "Map of the Triangle",
@@ -170,7 +201,7 @@ const scenes = {
     paragraphs: [
       "{name} ends the day in Chapel Hill.",
       "Add the Chapel Hill ending story here.",
-      "",
+      null,
     ],
     image: "assets/chapel-hill-ending.png",
     imageAlt: "Map of the Triangle",
@@ -249,6 +280,13 @@ const elements = {
   story: document.getElementById("story"),
   stampPad: document.getElementById("stamp-pad"),
   stampPadTitle: document.getElementById("stamp-pad-title"),
+  puzzleContainer: document.getElementById("puzzle-container"),
+  puzzleQuestion: document.getElementById("puzzle-question"),
+  puzzleInput: document.getElementById("puzzle-input"),
+  puzzleSubmit: document.getElementById("puzzle-submit"),
+  puzzleHint: document.getElementById("puzzle-hint"),
+  puzzleHintText: document.getElementById("puzzle-hint-text"),
+  puzzleFeedback: document.getElementById("puzzle-feedback"),
 };
 
 // ============================================================
@@ -258,12 +296,10 @@ let currentSceneId = "airport";
 let sceneHistory = [];
 let stampPad = new StampPad();
 let visitedMuseums = new Set(); // museum ids the player has walked into
+let solvedPuzzles = new Set(); // museum ids where the puzzle has been solved
 let storyTimer = null; // delayed museum paragraphs (S)
 let playerName = ""; // set on the name screen (X)
 
-// Development helpers: label each paragraph [P1], [P2], [P3].
-// Set DEV_MODE to false before turning the project in.
-const DEV_MODE = true;
 const MUSEUM_TEXT_DELAY = 1000; // milliseconds before paragraphs 2 and 3 appear
 
 // Museum tour countdown (T)
@@ -286,6 +322,25 @@ const cityNames = {
   durham: "Durham",
   chapelHill: "Chapel Hill",
 };
+
+// ============================================================
+// Puzzle validation functions
+// ============================================================
+
+// Validate a riddle answer (case-insensitive, trim whitespace)
+function validateRiddleAnswer(answer, acceptedAnswers) {
+  const normalized = answer.toLowerCase().trim();
+  return acceptedAnswers.includes(normalized);
+}
+
+// Validate a numerical answer (digits only, numeric comparison)
+function validateNumericalAnswer(answer, correctAnswer) {
+  // Ensure input contains only digits
+  if (!/^\d+$/.test(answer)) {
+    return false;
+  }
+  return parseInt(answer, 10) === correctAnswer;
+}
 
 // ============================================================
 // Rendering
@@ -341,6 +396,15 @@ function renderScene() {
 
   elements.back.hidden = sceneHistory.length === 0;
 
+  // Update back button text based on scene type
+  if (isMuseum) {
+    elements.back.textContent = "◀ Leave the Museum";
+  } else if (isCityHub) {
+    elements.back.textContent = "◀ Airport";
+  } else {
+    elements.back.textContent = "◀ Back";
+  }
+
   // Countdown and Get Stamp button only show inside museums
   elements.stampArea.hidden = !isMuseum;
   if (isMuseum) {
@@ -348,6 +412,26 @@ function renderScene() {
     if (!stampPad.has(currentSceneId)) {
       startTourTimer(scene.city);
     }
+  }
+
+  // Puzzle UI: show in museums, hide elsewhere
+  elements.puzzleContainer.hidden = !isMuseum;
+  if (isMuseum && scene.puzzle) {
+    // Display the puzzle question
+    elements.puzzleQuestion.textContent = scene.puzzle.question;
+
+    // Set input type based on puzzle type
+    elements.puzzleInput.type = scene.puzzle.type === "numerical" ? "number" : "text";
+
+    // Show hint button only if hint exists
+    elements.puzzleHint.hidden = !scene.puzzle.hint;
+    elements.puzzleHintText.hidden = true;
+    elements.puzzleHintText.textContent = scene.puzzle.hint || "";
+
+    // Clear feedback and input
+    elements.puzzleFeedback.textContent = "";
+    elements.puzzleFeedback.className = "";
+    elements.puzzleInput.value = "";
   }
 
   // End the Day: shown in city hubs, unlocked by the stamp pad (M)
@@ -385,8 +469,21 @@ function updateBannerColor() {
 // Show "Get Stamp" or "Stamped" for the current museum
 function updateStampButton() {
   const alreadyStamped = stampPad.has(currentSceneId);
-  elements.getStamp.disabled = alreadyStamped;
-  elements.getStamp.textContent = alreadyStamped ? "✅ Stamped" : "🔖 Get Stamp";
+  const puzzleSolved = solvedPuzzles.has(currentSceneId);
+  const scene = scenes[currentSceneId];
+  const hasPuzzle = scene && scene.puzzle;
+
+  // Stamp is disabled if already stamped OR if puzzle exists and not solved
+  elements.getStamp.disabled = alreadyStamped || (hasPuzzle && !puzzleSolved);
+
+  if (alreadyStamped) {
+    elements.getStamp.textContent = "✅ Stamped";
+  } else if (hasPuzzle && !puzzleSolved) {
+    elements.getStamp.textContent = "🔖 Solve puzzle first";
+  } else {
+    elements.getStamp.textContent = "🔖 Get Stamp";
+  }
+
   elements.tourTimer.hidden = alreadyStamped;
 }
 
@@ -450,8 +547,6 @@ function setParagraph(index, text) {
 
   if (text === null) {
     paragraph.textContent = "";
-  } else if (DEV_MODE) {
-    paragraph.textContent = `[P${index + 1}] ${addName(text) || "(empty)"}`;
   } else {
     paragraph.textContent = addName(text);
   }
@@ -565,6 +660,7 @@ function saveGame() {
     sceneHistory: sceneHistory,
     stamps: stampPad.stamps,
     visitedMuseums: [...visitedMuseums],
+    solvedPuzzles: [...solvedPuzzles],
   };
 
   try {
@@ -605,6 +701,9 @@ function loadGame() {
     });
     visitedMuseums = new Set(
       (gameState.visitedMuseums || []).filter((id) => scenes[id] && scenes[id].city),
+    );
+    solvedPuzzles = new Set(
+      (gameState.solvedPuzzles || []).filter((id) => scenes[id] && scenes[id].city),
     );
 
     // Older saves have no name, so fall back to Tony
@@ -705,6 +804,48 @@ elements.nameForm.addEventListener("submit", (event) => {
 // Save / Load buttons
 elements.save.addEventListener("click", saveGame);
 elements.load.addEventListener("click", loadGame);
+
+// Puzzle submit button
+elements.puzzleSubmit.addEventListener("click", submitPuzzleAnswer);
+
+// Puzzle hint button
+elements.puzzleHint.addEventListener("click", () => {
+  elements.puzzleHintText.hidden = !elements.puzzleHintText.hidden;
+  elements.puzzleHint.textContent = elements.puzzleHintText.hidden ? "Show Hint" : "Hide Hint";
+});
+
+// Puzzle input: allow Enter key to submit
+elements.puzzleInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    submitPuzzleAnswer();
+  }
+});
+
+// Submit puzzle answer function
+function submitPuzzleAnswer() {
+  const scene = scenes[currentSceneId];
+  if (!scene || !scene.puzzle) return;
+
+  const answer = elements.puzzleInput.value;
+  let isCorrect = false;
+
+  if (scene.puzzle.type === "riddle") {
+    isCorrect = validateRiddleAnswer(answer, scene.puzzle.acceptedAnswers);
+  } else if (scene.puzzle.type === "numerical") {
+    isCorrect = validateNumericalAnswer(answer, scene.puzzle.answer);
+  }
+
+  if (isCorrect) {
+    elements.puzzleFeedback.textContent = "✓ Correct! You can now get the stamp.";
+    elements.puzzleFeedback.className = "correct";
+    solvedPuzzles.add(currentSceneId);
+    updateStampButton();
+  } else {
+    elements.puzzleFeedback.textContent = "✗ Incorrect. Try again!";
+    elements.puzzleFeedback.className = "incorrect";
+  }
+}
 
 // Can't save until the trip has started; the name screen shows first
 elements.save.disabled = true;

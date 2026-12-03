@@ -1,4 +1,4 @@
-# Tony Takes a Trip To The Triangle
+# Take a Trip To The Triangle
 
 > WEB-115 Final Project: Interactive Browser Story
 > **Live site (GitHub Pages):** https://achunter3.github.io/WEB-115-Final-Project
@@ -30,7 +30,7 @@
 
 ### Story Summary
 - Starting point:
-  - Tony is taking a trip to the Triangle. He is on a mission to learn about the cities that make up the triangle and visit as many museums as possible.
+  - You are taking a trip to the Triangle. You're on a mission to learn about the cities that make up the triangle and visit as many museums as possible.
 
 ### Gameplay
 The player will use directional buttons to cycle through options (such as moving locations). Once the player gets to a location, they will be given information about the place and given a puzzle or riddle to solve. Once they get the solution they will be given a stamp for the location, marking it complete. 
