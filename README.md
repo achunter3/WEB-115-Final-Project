@@ -10,8 +10,8 @@
 
 | Name                    | GitHub Username | Responsibilities        | Git Branch     |
 |-------------------------|-----------------|-------------------------|----------------|
-| Aaron Hunter            | @achunter3      | Story writing, README, Feature development   | development-AH |
-| Asante Malik Boler      | @taedadev       | Styling, Imagery, Story  | development-AB  |
+| Aaron Hunter            | @achunter3      | Story writing, README, JS Feature Development   | development-AH |
+| Asante Malik Boler      | @taedadev       | Styling, Imagery, JS Feature Development  | development-AB  |
 | Taylor James Remington  | @tremington1k   | HTML, Base JS Functionality | development-TR  |
 
 **How we communicated:** 
@@ -45,8 +45,6 @@ The player must visit and get a stamp at least one museum in each city before th
 
 ## 4. Story Flowchart
 
-> Requirement: **at least 13 nodes**
-
 **Core rule:** The player can travel freely between Raleigh, Durham, and Chapel Hill. The **End the Day** button is locked until the player has visited at least one museum in each city. Once it unlocks, the city the player is in when they end the day decides the ending.
 
 ```mermaid
@@ -79,7 +77,7 @@ flowchart TD
     CH -->|"End the Day (all 3 cities visited)"| E3(["Chapel Hill Ending"])
 ```
 
-### Scene List (planning helper)
+### Scene List
 | Node ID | Scene Name | City | Image File | Choices / Exits | Feature ideas | Who's writing it |
 |---------|------------|------|------------|-----------------|---------------|------------------|
 | START | RDU Airport: Plan the Day | — | | Raleigh, Durham, Chapel Hill | Default image (map of the Triangle) | |
@@ -104,7 +102,7 @@ JS Requirement Tracker:
 | B | Functions | ✅ Done | `renderScene()`, `setImage(filename, altText)`, `setParagraph()`, `moveToScene()`, and more |
 | C | Conditional logic & loops | ✅ Done | `for` loops in `renderStampPad()`, `citiesStamped()`, `getCookie()`; `if` checks throughout |
 | D | DOM element creation | ✅ Done | `createChoiceButtons()` and `renderStampPad()` use `createElement` / `appendChild` |
-| E | 3+ classes | 🟡 In progress | `StampPad` (1 of 3) |
+| E | 3+ classes | ✅ Done | `StampPad` (stamps), `Puzzle` (checks riddle and number answers), `ProgressBar` (Cities and Museums bars) |
 | F | JSON game state | ✅ Done | `saveGame()` / `loadGame()` use `JSON.stringify` / `JSON.parse` |
 | G | Error handling (try/catch) | ✅ Done | Used in `saveGame()` / `loadGame()` |
 | H | Cookies | ✅ Done | Saved game stored in a cookie; `getCookie()` reads it |
@@ -115,13 +113,13 @@ JS Requirement Tracker:
 | M | Branch on a variable | ✅ Done | End the Day unlocks only when `stampPad.hasAllCities()` |
 | N | Inventory with appendChild | ✅ Done | Stamp pad; Get Stamp adds the museum's stamp |
 | O | Track a value in a span / progress bar | ✅ Done | `updateProgress()`: Cities (0/3) and Museums visited (0/6) bars |
-| P | Journal / log of new `<p>` elements | Not started | |
+| P | Journal / log of new `<p>` elements | ✅ Done | Travel Journal at the bottom; `addJournalEntry()` adds a `<p>` for museum visits, stamps, tour time-outs and endings |
 | Q | Sound effect with `new Audio()` | ✅ Done | Audio added when a stamp is earned |
 | R | keydown event | ✅ Done | Same as W | 
 | S | Delay a story beat with setTimeout | ✅ Done | Museum paragraphs 2 and 3 appear 1 second after the first |
 | T | Countdown with setInterval + consequence | ✅ Done | 5-minute "Time left on tour"; time out without a stamp sends you back to the city |
 | U | State flags | ✅ Done | `currentSceneId`, `sceneHistory`, `stampPad`, `visitedMuseums`, `playerName` |
-| V | Image hover tooltip | 🟡 In progress | `mouseover` / `mouseout` on the story image (Still needs text!) |
+| V | Image hover tooltip | ✅ Done | `mouseover` / `mouseout` on the story image; every scene has a `tooltip` |
 | W | Keyboard input with `event.key` | ✅ Done | This is done with "Enter" |
 | X | User text input | ✅ Done | Name screen; the name replaces `{name}` in the story |
 | Y | Input validation with regex | ✅ Done | `NAME_PATTERN = /^[A-Za-z ]{1,40}$/` in `validateName()` |

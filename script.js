@@ -25,7 +25,8 @@ const scenes = {
       "Choose a museum to visit or travel to another city.",
     ],
     image: "assets/raleigh.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "Raleigh",
+    tooltip: "Raleigh has been North Carolina's capital since 1792.",
     choices: [
       { label: "NC Museum of Natural Sciences", target: "naturalSciences" },
       { label: "NC Museum of Art", target: "raleighArt" },
@@ -43,7 +44,8 @@ const scenes = {
       "Duke University, North Carolina Central University, and Research Triangle Park helped transform Durham into a center for education, medicine, technology, and scientific research.",
     ],
     image: "assets/durham.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "Durham",
+    tooltip: "Durham's nickname is the Bull City.",
     choices: [
       { label: "Museum of Life and Science", target: "lifeAndScience" },
       { label: "Nasher Museum of Art", target: "nasher" },
@@ -61,7 +63,8 @@ const scenes = {
       "Historic Franklin Street connects campus and community life through its restaurants, shops, music venues, and cultural destinations.",
     ],
     image: "assets/chapel-hill.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "Chapel Hill",
+    tooltip: "UNC opened to students in 1795.",
     choices: [
       { label: "Ackland Art Museum", target: "ackland" },
       { label: "NC Botanical Garden", target: "botanicalGarden" },
@@ -80,7 +83,8 @@ const scenes = {
       "Notable attractions include the rare Dueling Dinosaurs fossil, which preserves a tyrannosaur and a Triceratops together, and an 8,000-gallon aquarium representing a tropical Caribbean coastal environment.",
     ],
     image: "assets/natural-science.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "NC Museum of Natural Sciences",
+    tooltip: "Look for the Dueling Dinosaurs: a tyrannosaur and a Triceratops preserved together.",
     choices: [],
     puzzle: {
       type: "riddle",
@@ -98,7 +102,8 @@ const scenes = {
       "Visitors can walk, run, bike, picnic, observe wildlife, and encounter outdoor works by artists including Auguste Rodin, Yinka Shonibare, Ursula von Rydingsvard, and Henry Moore.",
     ],
     image: "assets/art-museum.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "NC Museum of Art",
+    tooltip: "The museum park has 4.7 miles of trails.",
     choices: [],
     puzzle: {
       type: "numerical",
@@ -115,7 +120,8 @@ const scenes = {
       "Its exhibits also include authentic Apollo-era space artifacts and habitats for American black bears, endangered red wolves, ring-tailed lemurs, and radiated tortoises. Visitors can also ride the Ellerbe Creek Railway through the museum grounds.",
     ],
     image: "assets/life-science.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "Museum of Life and Science",
+    tooltip: "Hundreds of tropical butterflies live in the Butterfly House.",
     choices: [],
     puzzle: {
       type: "riddle",
@@ -138,7 +144,8 @@ const scenes = {
       "Since opening in 2005, the Nasher has developed a collection that places contemporary artistic voices within a much wider history of human creativity while supporting public engagement, university teaching, and scholarly study.",
     ],
     image: "assets/nasher-art.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "Nasher Museum of Art",
+    tooltip: "The Nasher opened at Duke University in 2005.",
     choices: [],
     puzzle: {
       type: "numerical",
@@ -155,7 +162,8 @@ const scenes = {
       "Its holdings span many forms, including paintings, sculpture, ceramics, textiles, manuscripts, mosaics, photographs, prints, installations, and time-based works. Through changing exhibitions and collection displays, the Ackland serves as both a public museum and a university teaching resource.",
     ],
     image: "assets/ackland-art.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "Ackland Art Museum",
+    tooltip: "The Ackland holds more than 21,000 works of art.",
     choices: [],
     puzzle: {
       type: "numerical",
@@ -173,7 +181,8 @@ const scenes = {
       "The garden demonstrates sustainable practices such as responsible water use, drought-tolerant planting, integrated pest management, recycling, reuse, and the removal of invasive species. Its research includes collaborations examining how climate change may affect fire-management strategies for Venus flytraps and other rare species.",
     ],
     image: "assets/botanical-garden.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "NC Botanical Garden",
+    tooltip: "The garden keeps a seed bank to protect rare plants.",
     choices: [],
     puzzle: {
       type: "riddle",
@@ -190,7 +199,8 @@ const scenes = {
       null,
     ],
     image: "assets/raleigh-ending.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "Raleigh skyline at night",
+    tooltip: "The Raleigh skyline at night.",
     choices: [],
   },
   durhamEnding: {
@@ -201,7 +211,8 @@ const scenes = {
       null,
     ],
     image: "assets/durham-ending.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "Durham skyline at night",
+    tooltip: "The Durham skyline at night.",
     choices: [],
   },
   chapelHillEnding: {
@@ -212,7 +223,8 @@ const scenes = {
       null,
     ],
     image: "assets/chapel-hill-ending.png",
-    imageAlt: "Map of the Triangle",
+    imageAlt: "Chapel Hill skyline at night",
+    tooltip: "The Chapel Hill skyline at night.",
     choices: [],
   },
 };
@@ -237,7 +249,7 @@ class StampPad {
     return true;
   }
 
-  // Which cities have at least one stamp?
+  // Which cities have at least one stamp? (C: for loop)
   citiesStamped() {
     const cities = new Set();
     for (let i = 0; i < this.stamps.length; i++) {
@@ -249,6 +261,40 @@ class StampPad {
   // End the Day unlocks once every city has at least one stamp
   hasAllCities() {
     return this.citiesStamped().size === 3;
+  }
+}
+
+// A Puzzle is a museum's riddle or number question.
+class Puzzle {
+  constructor(data) {
+    this.type = data.type; // "riddle" or "numerical"
+    this.acceptedAnswers = data.acceptedAnswers || [];
+    this.answer = data.answer;
+  }
+
+  // Is the player's answer correct?
+  check(input) {
+    if (this.type === "riddle") {
+      return validateRiddleAnswer(input, this.acceptedAnswers);
+    }
+    if (this.type === "numerical") {
+      return validateNumericalAnswer(input, this.answer);
+    }
+    return false;
+  }
+}
+
+// A ProgressBar is a "2/3" count plus a bar that fills up.
+class ProgressBar {
+  constructor(valueElement, fillElement, total) {
+    this.valueElement = valueElement;
+    this.fillElement = fillElement;
+    this.total = total;
+  }
+
+  update(count) {
+    this.valueElement.textContent = `${count}/${this.total}`;
+    this.fillElement.style.width = `${(count / this.total) * 100}%`;
   }
 }
 
@@ -295,6 +341,8 @@ const elements = {
   puzzleHint: document.getElementById("puzzle-hint"),
   puzzleHintText: document.getElementById("puzzle-hint-text"),
   puzzleFeedback: document.getElementById("puzzle-feedback"),
+  journal: document.getElementById("journal"),
+  journalLog: document.getElementById("journal-log"),
 };
 
 // ============================================================
@@ -309,7 +357,7 @@ let storyTimer = null; // delayed museum paragraphs (S)
 let playerName = ""; // set on the name screen (X)
 
 const MUSEUM_TEXT_DELAY = 1000; // milliseconds before paragraphs 2 and 3 appear
-const stampSound = new Audio("assets/stamp.mp3"); // sound effect when a stamp is earned
+const stampSound = new Audio("assets/stamp.mp3"); // sound effect when a stamp is earned (Q)
 
 // Museum tour countdown (T)
 const TOUR_TIME_SECONDS = 5 * 60; // 5 minutes
@@ -318,6 +366,14 @@ let tourSecondsLeft = 0;
 
 // Every scene that has a city is a museum
 const museumIds = Object.keys(scenes).filter((id) => scenes[id].city);
+
+// The two progress bars in the status bar (E, O)
+const citiesBar = new ProgressBar(elements.citiesValue, elements.citiesFill, 3);
+const museumsBar = new ProgressBar(
+  elements.museumsValue,
+  elements.museumsFill,
+  museumIds.length,
+);
 
 // Banner color for each city (L)
 const cityColors = {
@@ -530,6 +586,9 @@ function showTourTime() {
 
 // Consequence: time ran out without a stamp, so leave the museum
 function endTour(city) {
+  addJournalEntry(
+    `The tour at the ${scenes[currentSceneId].title} ended before {name} got the stamp.`,
+  );
   moveToScene(city);
   setParagraph(
     2,
@@ -537,16 +596,10 @@ function endTour(city) {
   );
 }
 
-// Update the two progress bars in the status bar (L, O)
+// Update the two progress bars in the status bar (O)
 function updateProgress() {
-  const citiesDone = stampPad.citiesStamped().size;
-  const museumsVisited = visitedMuseums.size;
-
-  elements.citiesValue.textContent = `${citiesDone}/3`;
-  elements.citiesFill.style.width = `${(citiesDone / 3) * 100}%`;
-
-  elements.museumsValue.textContent = `${museumsVisited}/${museumIds.length}`;
-  elements.museumsFill.style.width = `${(museumsVisited / museumIds.length) * 100}%`;
+  citiesBar.update(stampPad.citiesStamped().size);
+  museumsBar.update(visitedMuseums.size);
 }
 
 // Swap the {name} placeholder in story text for the player's name
@@ -576,7 +629,7 @@ function createChoiceButtons(choices, container) {
   });
 }
 
-// Draw the stamp pad: one slot per museum (D, N)
+// Draw the stamp pad: one slot per museum (C, D, N)
 function renderStampPad() {
   elements.stampPadTitle.textContent = `${playerName}'s Stamp Pad`;
   elements.stampList.replaceChildren();
@@ -618,7 +671,28 @@ function renderStampPad() {
 function moveToScene(sceneId) {
   sceneHistory.push(currentSceneId);
   currentSceneId = sceneId;
+
+  // Journal: note museum visits, city arrivals and endings (P)
+  const scene = scenes[sceneId];
+  if (scene.city) {
+    addJournalEntry(`{name} visited the ${scene.title}.`);
+  } else if (cityColors[sceneId]) {
+    addJournalEntry(`{name} arrived in ${scene.title}.`);
+  } else if (sceneId.endsWith("Ending")) {
+    addJournalEntry(`{name} ended the day in ${cityNames[getSceneCity(sceneId)]}.`);
+  }
+
   renderScene();
+}
+
+// Add one line to the travel journal as a new <p> (P)
+function addJournalEntry(text) {
+  const entry = document.createElement("p");
+  entry.textContent = addName(text);
+  elements.journalLog.appendChild(entry);
+
+  // Keep the newest entry in view
+  elements.journalLog.scrollTop = elements.journalLog.scrollHeight;
 }
 
 // Show a short message next to the save buttons, then clear it
@@ -657,6 +731,7 @@ function startGame(name) {
   elements.nameScreen.hidden = true;
   elements.story.hidden = false;
   elements.stampPad.hidden = false;
+  elements.journal.hidden = false;
   elements.save.disabled = false;
   renderScene();
 }
@@ -774,12 +849,13 @@ elements.getStamp.addEventListener("click", () => {
     // Stamp earned: stop the tour countdown and update only what changed,
     // so the museum text doesn't disappear and fade in again
 
-    // Play sound when stamp is earned
+    // Play sound when stamp is earned (Q)
     stampSound.currentTime = 0;
     stampSound.play().catch((error) => {
       console.error("Error playing stamp sound:", error);
     }
 );
+    addJournalEntry(`{name} earned a stamp at the ${scenes[currentSceneId].title}.`);
     stopTourTimer();
     updateStampButton();
     renderStampPad();
@@ -820,6 +896,7 @@ elements.nameForm.addEventListener("submit", (event) => {
   elements.nameError.textContent = error;
   if (error === "") {
     startGame(name);
+    addJournalEntry("{name} landed at RDU Airport and started the trip.");
   } else {
     elements.nameInput.focus();
   }
@@ -840,7 +917,7 @@ elements.puzzleHint.addEventListener("click", () => {
     : "Hide Hint";
 });
 
-// Puzzle input: allow Enter key to submit
+// Puzzle input: allow Enter key to submit (R: keydown, W: event.key)
 elements.puzzleInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     event.preventDefault();
@@ -853,14 +930,8 @@ function submitPuzzleAnswer() {
   const scene = scenes[currentSceneId];
   if (!scene || !scene.puzzle) return;
 
-  const answer = elements.puzzleInput.value;
-  let isCorrect = false;
-
-  if (scene.puzzle.type === "riddle") {
-    isCorrect = validateRiddleAnswer(answer, scene.puzzle.acceptedAnswers);
-  } else if (scene.puzzle.type === "numerical") {
-    isCorrect = validateNumericalAnswer(answer, scene.puzzle.answer);
-  }
+  const puzzle = new Puzzle(scene.puzzle);
+  const isCorrect = puzzle.check(elements.puzzleInput.value);
 
   if (isCorrect) {
     elements.puzzleFeedback.textContent =

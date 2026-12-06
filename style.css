@@ -498,6 +498,29 @@ button:disabled {
     font-weight: 600;
 }
 
+/* Travel journal */
+#journal {
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--paper-light);
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+}
+
+#journal h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+#journal-log {
+    max-height: 10rem;
+    overflow-y: auto;
+}
+
+#journal-log p {
+    margin: 0.25rem 0;
+}
+
 /* Utility class used by JavaScript */
 .hidden {
     display: none !important;
