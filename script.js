@@ -84,7 +84,8 @@ const scenes = {
     choices: [],
     puzzle: {
       type: "riddle",
-      question: "I have cities, but no buildings. I have forests, but no trees. I have water, but no fish. What am I?",
+      question:
+        "I have cities, but no buildings. I have forests, but no trees. I have water, but no fish. What am I?",
       acceptedAnswers: ["map", "a map", "the map"],
     },
   },
@@ -118,8 +119,14 @@ const scenes = {
     choices: [],
     puzzle: {
       type: "riddle",
-      question: "I have keys but no locks. I have space but no room. You can enter, but you cannot go inside. What am I?",
-      acceptedAnswers: ["keyboard", "a keyboard", "computer keyboard", "a computer keyboard"],
+      question:
+        "I have keys but no locks. I have space but no room. You can enter, but you cannot go inside. What am I?",
+      acceptedAnswers: [
+        "keyboard",
+        "a keyboard",
+        "computer keyboard",
+        "a computer keyboard",
+      ],
     },
   },
   nasher: {
@@ -170,7 +177,8 @@ const scenes = {
     choices: [],
     puzzle: {
       type: "riddle",
-      question: "I am always in front of you, but I can never be seen. What am I?",
+      question:
+        "I am always in front of you, but I can never be seen. What am I?",
       acceptedAnswers: ["future", "the future"],
     },
   },
@@ -301,6 +309,7 @@ let storyTimer = null; // delayed museum paragraphs (S)
 let playerName = ""; // set on the name screen (X)
 
 const MUSEUM_TEXT_DELAY = 1000; // milliseconds before paragraphs 2 and 3 appear
+const stampSound = new Audio("assets/stamp.mp3"); // sound effect when a stamp is earned
 
 // Museum tour countdown (T)
 const TOUR_TIME_SECONDS = 5 * 60; // 5 minutes
@@ -421,7 +430,8 @@ function renderScene() {
     elements.puzzleQuestion.textContent = scene.puzzle.question;
 
     // Set input type based on puzzle type
-    elements.puzzleInput.type = scene.puzzle.type === "numerical" ? "number" : "text";
+    elements.puzzleInput.type =
+      scene.puzzle.type === "numerical" ? "number" : "text";
 
     // Show hint button only if hint exists
     elements.puzzleHint.hidden = !scene.puzzle.hint;
@@ -521,7 +531,10 @@ function showTourTime() {
 // Consequence: time ran out without a stamp, so leave the museum
 function endTour(city) {
   moveToScene(city);
-  setParagraph(2, "The tour ended before {name} got the stamp. Try visiting again!");
+  setParagraph(
+    2,
+    "The tour ended before {name} got the stamp. Try visiting again!",
+  );
 }
 
 // Update the two progress bars in the status bar (L, O)
@@ -700,10 +713,14 @@ function loadGame() {
       if (scenes[id] && scenes[id].city) stampPad.addStamp(id);
     });
     visitedMuseums = new Set(
-      (gameState.visitedMuseums || []).filter((id) => scenes[id] && scenes[id].city),
+      (gameState.visitedMuseums || []).filter(
+        (id) => scenes[id] && scenes[id].city,
+      ),
     );
     solvedPuzzles = new Set(
-      (gameState.solvedPuzzles || []).filter((id) => scenes[id] && scenes[id].city),
+      (gameState.solvedPuzzles || []).filter(
+        (id) => scenes[id] && scenes[id].city,
+      ),
     );
 
     // Older saves have no name, so fall back to Tony
@@ -756,6 +773,13 @@ elements.getStamp.addEventListener("click", () => {
   if (stampPad.addStamp(currentSceneId)) {
     // Stamp earned: stop the tour countdown and update only what changed,
     // so the museum text doesn't disappear and fade in again
+
+    // Play sound when stamp is earned
+    stampSound.currentTime = 0;
+    stampSound.play().catch((error) => {
+      console.error("Error playing stamp sound:", error);
+    }
+);
     stopTourTimer();
     updateStampButton();
     renderStampPad();
@@ -811,7 +835,9 @@ elements.puzzleSubmit.addEventListener("click", submitPuzzleAnswer);
 // Puzzle hint button
 elements.puzzleHint.addEventListener("click", () => {
   elements.puzzleHintText.hidden = !elements.puzzleHintText.hidden;
-  elements.puzzleHint.textContent = elements.puzzleHintText.hidden ? "Show Hint" : "Hide Hint";
+  elements.puzzleHint.textContent = elements.puzzleHintText.hidden
+    ? "Show Hint"
+    : "Hide Hint";
 });
 
 // Puzzle input: allow Enter key to submit
@@ -837,7 +863,8 @@ function submitPuzzleAnswer() {
   }
 
   if (isCorrect) {
-    elements.puzzleFeedback.textContent = "✓ Correct! You can now get the stamp.";
+    elements.puzzleFeedback.textContent =
+      "✓ Correct! You can now get the stamp.";
     elements.puzzleFeedback.className = "correct";
     solvedPuzzles.add(currentSceneId);
     updateStampButton();

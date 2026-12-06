@@ -116,12 +116,12 @@ JS Requirement Tracker:
 | N | Inventory with appendChild | ✅ Done | Stamp pad; Get Stamp adds the museum's stamp |
 | O | Track a value in a span / progress bar | ✅ Done | `updateProgress()`: Cities (0/3) and Museums visited (0/6) bars |
 | P | Journal / log of new `<p>` elements | Not started | |
-| Q | Sound effect with `new Audio()` | 🟡 In progress | No sound files yet |
-| R | keydown event | 🟡 In progress | |
+| Q | Sound effect with `new Audio()` | ✅ Done | Audio added when a stamp is earned |
+| R | keydown event | ✅ Done | Same as W | 
 | S | Delay a story beat with setTimeout | ✅ Done | Museum paragraphs 2 and 3 appear 1 second after the first |
 | T | Countdown with setInterval + consequence | ✅ Done | 5-minute "Time left on tour"; time out without a stamp sends you back to the city |
 | U | State flags | ✅ Done | `currentSceneId`, `sceneHistory`, `stampPad`, `visitedMuseums`, `playerName` |
 | V | Image hover tooltip | 🟡 In progress | `mouseover` / `mouseout` on the story image (Still needs text!) |
-| W | Keyboard input with `event.key` | 🟡 In progress | Can share the same listener as R |
+| W | Keyboard input with `event.key` | ✅ Done | This is done with "Enter" |
 | X | User text input | ✅ Done | Name screen; the name replaces `{name}` in the story |
 | Y | Input validation with regex | ✅ Done | `NAME_PATTERN = /^[A-Za-z ]{1,40}$/` in `validateName()` |
