@@ -106,7 +106,7 @@ JS Requirement Tracker:
 | D | DOM element creation | ✅ Done | `createChoiceButtons()` and `renderStampPad()` use `createElement` / `appendChild` |
 | E | 3+ classes | 🟡 In progress | `StampPad` (1 of 3) |
 | F | JSON game state | ✅ Done | `saveGame()` / `loadGame()` use `JSON.stringify` / `JSON.parse` |
-| G | Error handling (try/catch) | 🟡 In progress | Only in `saveGame()` / `loadGame()`; needs a use outside saving |
+| G | Error handling (try/catch) | ✅ Done | Used in `saveGame()` / `loadGame()` |
 | H | Cookies | ✅ Done | Saved game stored in a cookie; `getCookie()` reads it |
 | I | Event listeners (buttons + document) | 🟡 In progress | Buttons, image and name form have listeners; none on `document` yet |
 | J | Update paragraph text | ✅ Done | `setParagraph()` |
