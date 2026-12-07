@@ -106,7 +106,7 @@ JS Requirement Tracker:
 | F | JSON game state | ✅ Done | `saveGame()` / `loadGame()` use `JSON.stringify` / `JSON.parse` |
 | G | Error handling (try/catch) | ✅ Done | Used in `saveGame()` / `loadGame()` |
 | H | Cookies | ✅ Done | Saved game stored in a cookie; `getCookie()` reads it |
-| I | Event listeners (buttons + document) | 🟡 In progress | Buttons, image and name form have listeners; none on `document` yet |
+| I | Event listeners (buttons + document) | ✅ Done | Buttons, image and name form have listeners; `document` keydown listener logs keys, and Escape works as Back |
 | J | Update paragraph text | ✅ Done | `setParagraph()` |
 | K | Change image src | ✅ Done | `setImage()` |
 | L | Modify an element's style | ✅ Done | `updateBannerColor()`: banner changes between Wolfpack Red / Duke Blue / Carolina Blue by city |
@@ -123,3 +123,72 @@ JS Requirement Tracker:
 | W | Keyboard input with `event.key` | ✅ Done | This is done with "Enter" |
 | X | User text input | ✅ Done | Name screen; the name replaces `{name}` in the story |
 | Y | Input validation with regex | ✅ Done | `NAME_PATTERN = /^[A-Za-z ]{1,40}$/` in `validateName()` |
+
+---
+
+## 6. Sources
+Images:
+- Default map: AI generated (Copilot)
+- Raleigh: https://thisisraleigh.com/wp-content/uploads/2021/08/moore-square-downtown-raleigh.jpg
+- Durham: https://costar.brightspotcdn.com/d0/07/80fea3b74150bc14aab757156920/durham-3x2.jpg
+- Chapel Hill: https://ourstate.s3.amazonaws.com/assets/2020/11/Downtown-Chapel-Hill-1140x600-1.jpg
+- NC Museum of Natural Sciences: https://assets.simpleviewinc.com/simpleview/image/upload/crm/raleigh/EX_sbp_NCMNS_03_28_14_02_JPG_d760283a-2636-499c-802e-4039f5be4246_6DE80352-052A-6C2B-012108FCA2714E38-6de8022b0e33d31_6de810e1-0638-07ad-083f4693c2ace7f7.jpg
+- NC Museum of Art: https://files.nc.gov/dncr/NCMA-Feature.jpg
+- Museum of Life and Science: https://www.lifeandscience.org/wp-content/uploads/2020/09/MLSbuilding1200x500.jpg
+- Nasher Museum of Art: https://calendar.duke.edu/images/2026/20261203/ecd859a2b0329293310413b20321b169-CT-upcycled%20banner%20event%20image_20261029023710PM.png
+- Ackland Art Museum: https://chapelboromedia.s3.amazonaws.com/uploads/2022/07/25091123/Ackland-Art-Museum-2-2022-scaled.jpg
+- NC Botanical Garden: https://ncbg.unc.edu/wp-content/uploads/sites/963/2020/02/10055_JA_NCBotanicalGarden0627-sm-1.jpg
+- Raleigh Ending: https://beacondevelopment.com/assets/cms/images/buildings/Raleigh-skyline.png
+- Chapel Hill Ending: https://www.unc.edu/wp-content/uploads/2021/03/191121_Downtown_night_002.jpg
+- Durham Ending: https://storage.ghost.io/c/4f/7d/4f7d448e-fe49-4f83-b349-3cbb39e372de/content/images/size/w600/2025/10/durham-bull-1.jpg
+
+
+Check out these sources for more information about the locations and to verify the information provided.
+
+**Raleigh**
+- [Raleigh – NCpedia](https://www.ncpedia.org/Raleigh)
+- [Raleigh: A Capital City – National Park Service](https://www.nps.gov/NR/travel/raleigh/text.htm)
+- [Research Triangle Park – Wikipedia](https://www.wikipedia.org/wiki/Research_Triangle_Park)
+
+**Durham**
+- [Durham – NCpedia](https://www.ncpedia.org/geography/durham-city)
+- [Overview of Durham History – Museum of Durham History](https://www.museumofdurhamhistory.org/?p=43)
+- [National Register nomination (tobacco and textile history) – National Park Service](https://npgallery.nps.gov/NRHP/GetAsset/NRHP/64000452_text)
+- [Durham History – Discover Durham](https://www.discoverdurham.com/things-to-do/history/?page=3)
+
+**Chapel Hill**
+- [The First State University – Documenting the American South (UNC)](https://www.docsouth.unc.edu/unc/essay/unc_ess03.html)
+- [History Timeline – Town of Chapel Hill](https://townofchapelhill.org/government/newsroom/about-chapel-hill/history/history-timeline)
+- [UNC-Chapel Hill: An Introduction – UNC Catalog](https://catalog.unc.edu/about/introduction/)
+- [Franklin Street – Visit Chapel Hill](https://www.visitchapelhill.org/listing/franklin-street/310/)
+- [Franklin Street (Chapel Hill) – Wikipedia](https://en.wikipedia.org/wiki/Franklin_Street_(Chapel_Hill))
+
+**NC Museum of Natural Sciences**
+- [Visiting the Museum Guide – NC Museum of Natural Sciences](https://naturalsciences.org/docs/Visiting-the-Museum-Guide.pdf)
+- [NC Museum of Natural Sciences – NC Department of Natural and Cultural Resources](https://www.dncr.nc.gov/visit/museums/north-carolina-museum-natural-sciences)
+- [NCMNS Advisory Commission Report – NC Department of Natural and Cultural Resources](https://www.dncr.nc.gov/html/dncr-annual-ncmns-advisory-commission-report/document/1)
+
+**NC Museum of Art**
+- [About – NC Museum of Art](https://ncartmuseum.org/about/)
+- [North Carolina Museum of Art – NCpedia](https://ncpedia.org/node/3072)
+- [Museum Park Map – NC Museum of Art](https://ncartmuseum.org/wp-content/uploads/2026/07/NCMA-Park-Map-English.pdf)
+
+**Museum of Life and Science**
+- [Museum of Life and Science – Wikipedia](https://en.wikipedia.org/wiki/North_Carolina_Museum_of_Life_and_Science)
+- [Museum History – Museum of Life and Science](https://www.lifeandscience.org/museum-history/)
+- [Museum of Life + Science – Visit NC](https://www.visitnc.com/listing/museum-of-life-science)
+- [Museum of Life and Science – Nikon Small World Exhibit Tour](https://nikonsmallworld.com/tour/museum-of-life-science)
+
+**Nasher Museum of Art**
+- [About the Collections – Nasher Museum](https://nasher.duke.edu/about/about-the-collections/)
+- [Nasher Museum of Art at Duke University – Sotheby's](https://sothebys.com/en/museums/nasher-museum-of-art-at-duke-university)
+
+**Ackland Art Museum**
+- [About the Ackland – Ackland Art Museum](https://ackland.org/?p=80)
+- [Collection Search (departments) – Ackland Art Museum](https://ackland.emuseum.com/advancedsearch)
+- [Ackland Art Museum – Giving to Carolina](https://giving.unc.edu/schools-units/ackland-art-museum)
+
+**NC Botanical Garden**
+- [NC Botanical Garden](https://ncbg.unc.edu/ncbg/)
+- [How well do you know the N.C. Botanical Garden? – UNC](https://www.unc.edu/posts/2025/03/11/how-well-do-you-know-the-n-c-botanical-garden/)
+- [North Carolina Botanical Garden – Visit NC](https://visitnc.com/listing/north-carolina-botanical-garden)
