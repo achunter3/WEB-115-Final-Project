@@ -21,7 +21,7 @@ const scenes = {
     title: "Raleigh",
     paragraphs: [
       "{name} is exploring Raleigh.",
-      "Raleigh was established in 1792 as North Carolina's permanent capital and designed around five public squares, with the statehouse placed at the center of the original plan. Named for Sir Walter Raleigh, the city has grown into a center of state government, higher education, museums, and historic sites.",
+      "Raleigh was founded in 1792 to be North Carolina's permanent capital, and it is named for Sir Walter Raleigh. Its original plan laid out five public squares, with the statehouse in the center one. It is also the home of North Carolina State University.",
       "Choose a museum to visit or travel to another city.",
     ],
     image: "assets/raleigh.png",
@@ -40,8 +40,8 @@ const scenes = {
     title: "Durham",
     paragraphs: [
       "{name} is exploring Durham.",
-      "Durham developed around a railroad station in the mid-1800s and later became a major center of tobacco and textile manufacturing, earning the nickname 'Bull City.' Its history also includes the Hayti community and the prosperous African American business district known as Black Wall Street.",
-      "Duke University, North Carolina Central University, and Research Triangle Park helped transform Durham into a center for education, medicine, technology, and scientific research.",
+      "Durham developed around a railroad station in the mid-1800s and later became a major center of tobacco and textile manufacturing, earning the nickname 'Bull City.'",
+      "Today Durham is home to Duke University and North Carolina Central University, and it sits next to Research Triangle Park, which opened in 1959. Its focus on health care has earned it another nickname: the City of Medicine.",
     ],
     image: "assets/durham.png",
     imageAlt: "Durham",
@@ -59,8 +59,8 @@ const scenes = {
     title: "Chapel Hill",
     paragraphs: [
       "{name} is exploring Chapel Hill.",
-      "Chapel Hill developed alongside the University of North Carolina after the area was selected for the university and an adjoining town in the early 1790s. UNC opened to students in 1795 and has remained central to the town's educational, cultural, medical, and research identity.",
-      "Historic Franklin Street connects campus and community life through its restaurants, shops, music venues, and cultural destinations.",
+      "Chapel Hill was created to serve the University of North Carolina. Trustees chose the site in 1792 and laid out a town next to the campus. When UNC opened to students in 1795, it became the first public university in the nation to enroll students.",
+      "Franklin Street runs along the edge of campus and is the center of social life for both the university and the town, with restaurants, coffee shops, bookstores, and bars.",
     ],
     image: "assets/chapel-hill.png",
     imageAlt: "Chapel Hill",
@@ -79,8 +79,8 @@ const scenes = {
     city: "raleigh",
     paragraphs: [
       "{name} is visiting the NC Museum of Natural Sciences.",
-      "The museum invites visitors to explore the natural world across seven floors in two connected buildings. Its exhibitions combine prehistoric fossils, living animals, hands-on activities, scientific specimens, and working research laboratories.",
-      "Notable attractions include the rare Dueling Dinosaurs fossil, which preserves a tyrannosaur and a Triceratops together, and an 8,000-gallon aquarium representing a tropical Caribbean coastal environment.",
+      "This is the largest natural history museum in the Southeast. Its two buildings are connected by bridges and hold seven floors of exhibits, live animals, and glass-walled labs where visitors can watch scientists at work.",
+      "Its most famous fossil is the Dueling Dinosaurs: a tyrannosaur and a Triceratops that were buried together in Montana about 67 million years ago. The museum also has a 10,000-gallon aquarium.",
     ],
     image: "assets/natural-science.png",
     imageAlt: "NC Museum of Natural Sciences",
@@ -98,8 +98,8 @@ const scenes = {
     city: "raleigh",
     paragraphs: [
       "{name} is visiting the NC Museum of Art.",
-      "The museum combines indoor galleries containing more than 5,000 years of art and culture with the expansive Ann and Jim Goodnight Museum Park. The park features 4.7 miles of recreational trails, permanent and temporary art installations, contemporary gardens, and a terraced pond.",
-      "Visitors can walk, run, bike, picnic, observe wildlife, and encounter outdoor works by artists including Auguste Rodin, Yinka Shonibare, Ursula von Rydingsvard, and Henry Moore.",
+      "The museum's collection, called the People's Collection, covers more than 5,000 years of art, from ancient Egypt to today. It began in 1947, when North Carolina became the first state to use public money to buy art for its citizens.",
+      "Outside, the 164-acre Ann and Jim Goodnight Museum Park has miles of trails that pass outdoor artworks, including sculptures by Auguste Rodin, Henry Moore, Ursula von Rydingsvard, and Yinka Shonibare.",
     ],
     image: "assets/art-museum.png",
     imageAlt: "NC Museum of Art",
@@ -140,8 +140,8 @@ const scenes = {
     city: "durham",
     paragraphs: [
       "{name} is visiting the Nasher Museum of Art.",
-      "The Nasher Museum of Art at Duke University is a university art museum with a strong emphasis on modern and contemporary art, particularly work by artists of African descent. Its collection strengths include European medieval art, European and American paintings, Outsider art, classical antiquities, African art, and ancient American art.",
-      "Since opening in 2005, the Nasher has developed a collection that places contemporary artistic voices within a much wider history of human creativity while supporting public engagement, university teaching, and scholarly study.",
+      "The Nasher is Duke University's art museum, named for its founder, Raymond D. Nasher. Since it opened in 2005, it has focused on collecting contemporary art, especially work by artists of African descent.",
+      "Its older holdings reach much further back in time, including medieval European art, classical antiquities, and art made in the Americas before Columbus.",
     ],
     image: "assets/nasher-art.png",
     imageAlt: "Nasher Museum of Art",
@@ -158,12 +158,12 @@ const scenes = {
     city: "chapelHill",
     paragraphs: [
       "{name} is visiting the Ackland Art Museum.",
-      "The Ackland Art Museum is the art museum of the University of North Carolina at Chapel Hill and holds a permanent collection of more than 21,000 works. Its collection represents cultures and artistic traditions from around the world, with departments devoted to African and Oceanic art, American art, ancient Mediterranean and Middle Eastern art, Asian art, European art, Indigenous American art, and modern and contemporary art.",
-      "Its holdings span many forms, including paintings, sculpture, ceramics, textiles, manuscripts, mosaics, photographs, prints, installations, and time-based works. Through changing exhibitions and collection displays, the Ackland serves as both a public museum and a university teaching resource.",
+      "The Ackland is the art museum of the University of North Carolina at Chapel Hill, and admission is always free. Its collection of more than 20,000 works includes art from Africa, Asia, Europe, the ancient Mediterranean, and the Americas.",
+      "It holds the state's leading collections of Asian art and of works on paper, such as drawings, prints, and photographs. Thousands of UNC students visit the Ackland for their classes each year.",
     ],
     image: "assets/ackland-art.png",
     imageAlt: "Ackland Art Museum",
-    tooltip: "The Ackland holds more than 21,000 works of art.",
+    tooltip: "The Ackland holds more than 20,000 works of art.",
     choices: [],
     puzzle: {
       type: "numerical",
@@ -177,8 +177,8 @@ const scenes = {
     city: "chapelHill",
     paragraphs: [
       "{name} is visiting the NC Botanical Garden.",
-      "The North Carolina Botanical Garden is a conservation garden dedicated to native plants, biological diversity, ecological research, education, and a sustainable relationship between people and nature. Its work includes protecting and restoring natural areas, studying the ecology and recovery of rare plants, and maintaining a seed bank that safeguards genetic material for conservation.",
-      "The garden demonstrates sustainable practices such as responsible water use, drought-tolerant planting, integrated pest management, recycling, reuse, and the removal of invasive species. Its research includes collaborations examining how climate change may affect fire-management strategies for Venus flytraps and other rare species.",
+      "The North Carolina Botanical Garden focuses on plants native to the southeastern United States. Its staff grow native plants for its gardens, run a seed bank for rare species, and work to return rare plants to the wild.",
+      "It has the most diverse collection of carnivorous plants in the Southeast. Garden staff also study the Venus flytrap, which grows naturally only in a small area around Wilmington, North Carolina.",
     ],
     image: "assets/botanical-garden.png",
     imageAlt: "NC Botanical Garden",
@@ -195,7 +195,7 @@ const scenes = {
     title: "Raleigh Ending",
     paragraphs: [
       "{name} ends the day in Raleigh.",
-      "Add the Raleigh ending story here.",
+      "",
       null,
     ],
     image: "assets/raleigh-ending.png",
@@ -207,7 +207,7 @@ const scenes = {
     title: "Durham Ending",
     paragraphs: [
       "{name} ends the day in Durham.",
-      "Add the Durham ending story here.",
+      "",
       null,
     ],
     image: "assets/durham-ending.png",
@@ -219,7 +219,7 @@ const scenes = {
     title: "Chapel Hill Ending",
     paragraphs: [
       "{name} ends the day in Chapel Hill.",
-      "Add the Chapel Hill ending story here.",
+      "",
       null,
     ],
     image: "assets/chapel-hill-ending.png",
@@ -823,6 +823,16 @@ function getCookie(name) {
 // ============================================================
 // Event listeners (I)
 // ============================================================
+
+// Listener on the whole document: logs every key, and Escape goes Back (I)
+document.addEventListener("keydown", (event) => {
+  console.log("Key pressed:", event.key);
+
+  // Escape works like clicking the Back button, when it's showing
+  if (event.key === "Escape" && !elements.back.hidden) {
+    elements.back.click();
+  }
+});
 
 // "Back" button
 elements.back.addEventListener("click", () => {
