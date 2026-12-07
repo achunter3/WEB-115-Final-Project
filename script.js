@@ -822,6 +822,9 @@ function getCookie(name) {
 
 // ============================================================
 // Event listeners (I)
+document.addEventListener("keydown", (event) => {
+  console.log("Key pressed:", event.key);
+});
 // ============================================================
 
 // "Back" button
