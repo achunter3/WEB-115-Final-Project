@@ -33,7 +33,7 @@
   - You are taking a trip to the Triangle. You're on a mission to learn about the cities that make up the triangle and visit as many museums as possible.
 
 ### Gameplay
-The player will use directional buttons to cycle through options (such as moving locations). Once the player gets to a location, they will be given information about the place and given a puzzle or riddle to solve. Once they get the solution they will be given a stamp for the location, marking it complete. 
+The player will use on-screen buttons to select options (such as moving locations). Once the player gets to a location, they will be given information about the place and given a puzzle or riddle to solve. Once they get the solution they will be given a stamp for the location, marking it complete. 
 
 ### Endings
 The player must visit and get a stamp at least one museum in each city before they can end the day. The ending depends on which city they are in when they end it.
